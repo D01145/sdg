@@ -290,7 +290,7 @@ html:not(.pin-ok) .phase{width:min(460px,100%)}
 .pilot{display:grid;grid-template-columns:18px minmax(0,1fr);gap:20px;padding:24px 26px;border-radius:20px;background:rgba(7,26,48,.6);border:1px solid var(--line);backdrop-filter:blur(10px);transition:border-color .4s,transform .6s var(--ease)}
 .pilot:hover{transform:translateX(8px)}
 .pilot i{width:12px;height:12px;border-radius:50%;margin-top:8px;box-shadow:0 0 0 5px rgba(255,255,255,.04),0 0 24px currentColor;background:currentColor}
-.p-teal{color:var(--teal)}.p-blue{color:#6AA9EA}.p-gold{color:var(--plat)}
+.p-teal{color:var(--teal)}.p-blue{color:#6AA9EA}.p-gold{color:var(--plat)}.p-white{color:#FFFFFF}
 .pilot:hover{border-color:currentColor}
 .pilot small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:6px}
 .pilot h3{font:400 28px/1.1 var(--serif);color:var(--ivory);margin-bottom:8px}

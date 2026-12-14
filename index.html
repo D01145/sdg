@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Somali Development Group (SDG) | National Development and Investment</title>
+<meta name="claude:search" content="A cinematic, animated one-page website for the Somali Development Group, a diversified Somali development and investment institution. As visitors scroll, a field of glowing particles forms the map of Somalia and then morphs into a sunrise, a skyline, a water drop, a railway and a network while the group's vision, platforms, structure, capital channels, strategic horizons and project pipeline unfold. It ends with separate engagement paths for investors, donors and institutional partners.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Somali Development Group is a diversified development and investment institution advancing Somalia's infrastructure, real estate, industry, regional connectivity and community prosperity through independently governed entities and ring-fenced capital.">
+<meta name="theme-color" content="#071A30">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow">
+<!-- Replace https://www.example.org/ with the real domain before launch (also in sitemap.xml, robots.txt and the JSON-LD below). -->
+<link rel="canonical" href="https://www.example.org/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="artifact-thumbnail" href="og-image.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Somali Development Group">
+<meta property="og:title" content="Somali Development Group: developing Somalia at national scale">
+<meta property="og:description" content="A diversified development and investment institution for infrastructure, real estate, industry and community prosperity. Proudly Somali, internationally oriented.">
+<meta property="og:url" content="https://www.example.org/">
+<meta property="og:image" content="https://www.example.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@200..800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm')</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.example.org/#org",
+      "name": "Somali Development Group",
+      "alternateName": "SDG",
+      "url": "https://www.example.org/",
+      "logo": "https://www.example.org/favicon.svg",
+      "description": "A diversified Somali development and investment institution: a group holding company with specialist subsidiaries, dedicated project companies for major assets, and the independently governed Somali Development Foundation.",
+      "areaServed": { "@type": "Country", "name": "Somalia" },
+      "knowsAbout": ["National development", "Strategic investment", "Sustainable infrastructure", "Real estate development", "Industrial development", "Regional connectivity", "Energy and utilities", "Public-private partnerships", "Water access"]
+    },
+    { "@type": "WebSite", "@id": "https://www.example.org/#site", "url": "https://www.example.org/", "name": "Somali Development Group", "publisher": { "@id": "https://www.example.org/#org" }, "inLanguage": "en" },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How can I invest with SDG?", "acceptedAnswer": { "@type": "Answer", "text": "Investment is offered project by project through dedicated project companies, and only where an offer is legally permitted in your country. There are no open offers at present. Registered investors are contacted first, with full documentation and risk disclosure." } },
+        { "@type": "Question", "name": "Where do donations go?", "acceptedAnswer": { "@type": "Answer", "text": "Only to the Somali Development Foundation, an independently governed sister institution. Donations are held as restricted funds for their stated purpose and never support the group's commercial operations." } },
+        { "@type": "Question", "name": "Is SDG a government body?", "acceptedAnswer": { "@type": "Answer", "text": "No. SDG is an independent, private-sector institution. It works with federal, state and municipal authorities through formal, institution-to-institution agreements." } },
+        { "@type": "Question", "name": "Is SDG affiliated with the UN Sustainable Development Goals?", "acceptedAnswer": { "@type": "Answer", "text": "No. SDG stands for Somali Development Group. It has no affiliation with the United Nations." } },
+        { "@type": "Question", "name": "What is the status of the Baidoa, Mogadishu and Garowe projects?", "acceptedAnswer": { "@type": "Answer", "text": "They are opportunities under assessment. Land rights, funding, contracts and approvals are confirmed before any project proceeds, and status updates are published as each assessment concludes." } },
+        { "@type": "Question", "name": "How is national infrastructure financed?", "acceptedAnswer": { "@type": "Answer", "text": "Rail, energy and port projects are structured as public-private partnerships in dedicated project companies, financed by development finance institutions and institutional investors rather than retail investors." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader-in">
+    <svg class="loader-mark" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><path d="M28 84h64M38 84V60h12v24M56 84V40h14v44M76 84V66h10v18"/></svg>
+    <p class="loader-word">Somali Development Group</p>
+    <p class="loader-num"><span>0</span>%</p>
+  </div>
+</div>
+
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="atmos" aria-hidden="true"><i class="glow g1"></i><i class="glow g2"></i><i class="glow g3"></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><i></i><b></b></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Somali Development Group, back to top">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><path d="M28 84h64M38 84V60h12v24M56 84V40h14v44M76 84V66h10v18"/></svg>
+    <span>Somali Development<br>Group</span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="menu" id="menu">
+      <li><a href="#vision">Vision</a></li>
+      <li><a href="#work">Platforms</a></li>
+      <li><a href="#structure">Structure</a></li>
+      <li><a href="#journey">Horizons</a></li>
+      <li><a href="#begin">Pipeline</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn-gold mag nav-cta" href="#join"><span>Engage with SDG</span></a>
+  <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+</header>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+<ol class="chapters" aria-hidden="true">
+  <li data-for="top">Home</li><li data-for="vision">Vision</li><li data-for="work">Platforms</li><li data-for="structure">Structure</li><li data-for="funds">Capital</li><li data-for="journey">Horizons</li><li data-for="begin">Pipeline</li><li data-for="join">Engage</li>
+</ol>
+
+<main id="main">
+
+<!-- 1 HERO -->
+<section class="hero" id="top" data-shape="map" data-view="0.62,0.36,0,1" data-view-m="0.62,0,0.56,.95" aria-labelledby="h-hero">
+  <div class="hero-in">
+    <p class="eyebrow reveal-up"><span class="live"></span>National development · Strategic investment</p>
+    <h1 id="h-hero" class="hero-title split-lines">Developing Somalia at <em>national scale.</em></h1>
+    <p class="hero-sub reveal-up">Somali Development Group is a diversified development and investment institution. We advance infrastructure, real estate, industry and community prosperity through independently governed entities and ring-fenced capital.</p>
+    <div class="hero-cta reveal-up">
+      <a class="btn btn-gold mag" href="#join"><span>Engage with SDG</span></a>
+      <a class="btn btn-line mag" href="#vision"><span>Explore our vision</span></a>
+    </div>
+  </div>
+  <div class="hero-foot reveal-up">
+    <a href="#join" data-path="invest"><small>Investors</small><b>Investment opportunities</b></a>
+    <a href="#join" data-path="give"><small>Donors</small><b>The Foundation</b></a>
+    <a href="#join" data-path="partner"><small>Institutions</small><b>Strategic partnerships</b></a>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span>Scroll</span><i></i></div>
+</section>
+
+<!-- 2 VISION -->
+<section class="vision" id="vision" data-shape="sun" data-view="0.78,0,-0.05,.55" data-view-m="1,0,-0.45,.7" aria-labelledby="h-vision">
+  <div class="pin-wrap">
+    <h2 id="h-vision" class="label">Our vision</h2>
+    <p class="manifesto">A Somali institution building the <em>infrastructure</em>, <em>industry</em> and <em>prosperity</em> of a nation, and connecting it to the world.</p>
+    <p class="manifesto-foot">We work alongside government, communities and international partners as an independent, private-sector institution committed to economic transformation.</p>
+  </div>
+</section>
+
+<!-- 3 PLATFORMS -->
+<section class="work" id="work" aria-labelledby="h-work">
+  <div class="work-pin">
+    <header class="work-head">
+      <h2 id="h-work" class="label">Our platforms</h2>
+      <p class="work-lead">Three platforms. <em>One national vision.</em></p>
+      <ol class="work-dots" aria-hidden="true"><li></li><li></li><li></li></ol>
+    </header>
+    <div class="work-panels">
+      <article class="wp" data-shape="city" data-view="0.66,0.42,0.02,1" data-view-m="0.7,0,-0.55,.7">
+        <p class="wp-n">I</p>
+        <h3>Development and investment</h3>
+        <p>Real estate, urban and industrial development, construction and infrastructure services. Each major development is held in its own project company, so investors participate in a single, clearly defined asset.</p>
+        <p class="wp-money"><span class="sw sw-blue"></span>Capital from shareholders, investors and commercial revenue</p>
+      </article>
+      <article class="wp" data-shape="drop" data-view="0.62,0.42,0.02,1" data-view-m="0.7,0,-0.55,.7">
+        <p class="wp-n">II</p>
+        <h3>Community prosperity</h3>
+        <p>Water access, community facilities and livelihoods, delivered by the Somali Development Foundation, an independently governed sister institution. Every asset is planned with funded maintenance and local ownership.</p>
+        <p class="wp-money"><span class="sw sw-teal"></span>Funded exclusively by donations and grants</p>
+      </article>
+      <article class="wp" data-shape="rail" data-view="0.72,0.42,0.02,1" data-view-m="0.75,0,-0.55,.7">
+        <p class="wp-n">III</p>
+        <h3>Infrastructure and connectivity</h3>
+        <p>Rail corridors, energy, utilities and ports: the long-horizon assets that connect regions and markets. Structured as public-private partnerships, with each corridor or plant in a dedicated project company.</p>
+        <p class="wp-money"><span class="sw sw-gold"></span>Financed through development finance and institutional capital</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4 MODEL -->
+<section class="role" data-shape="stars" data-view="0.9,0,0,.5" data-view-m="1,0,0,.35" aria-labelledby="h-role">
+  <div class="container">
+    <h2 id="h-role" class="label">Our model</h2>
+    <p class="statement split-words">A development institution, <em>not a contractor.</em> We originate, finance and govern projects, and bring proven Somali and international delivery partners to every one.</p>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-track"><span>Originate</span><span>Finance</span><span>Engineer</span><span>Partner</span><span>Procure</span><span>Deliver</span><span>Originate</span><span>Finance</span><span>Engineer</span><span>Partner</span><span>Procure</span><span>Deliver</span></div>
+  </div>
+  <ul class="container verbs">
+    <li class="rv"><b>Originate</b> projects against published, needs-based criteria</li>
+    <li class="rv"><b>Finance</b> each project with the capital best suited to it</li>
+    <li class="rv"><b>Engineer</b> through rigorous feasibility and design</li>
+    <li class="rv"><b>Partner</b> with proven Somali and international firms</li>
+    <li class="rv"><b>Procure</b> competitively, transparently and with independent assurance</li>
+    <li class="rv"><b>Deliver</b> with milestone payments against verified progress</li>
+  </ul>
+</section>
+
+<!-- 5 STRUCTURE -->
+<section class="structure" id="structure" data-shape="network" data-view="0.55,0.62,-0.1,.55" data-view-m="1.1,0,0,.12" aria-labelledby="h-structure">
+  <div class="container">
+    <header class="sec-head">
+      <h2 id="h-structure" class="label">Group structure</h2>
+      <p class="title split-lines">One group. <em>Ring-fenced by design.</em></p>
+      <p class="lead rv">Each line of business has its own entity, capital, governance and accountability. Risk stays where it belongs, and every stakeholder knows exactly what they are part of.</p>
+    </header>
+    <div class="org" role="img" aria-label="Group structure: a holding company owns three specialist subsidiaries and a dedicated project company for each major project. The Somali Development Foundation sits outside the ownership chain, linked by a written cooperation agreement.">
+      <svg class="org-svg" aria-hidden="true"></svg>
+      <div class="node n-hold glass tilt"><small>Group holding company</small><b>Somali Development Group</b><span>Strategy, capital allocation, governance and the central project office</span></div>
+      <div class="node n-found glass tilt"><small>Independent sister institution</small><b>Somali Development Foundation</b><span>Its own board, accounts and audit, outside the ownership chain</span></div>
+      <div class="node n-s1 glass tilt"><small>Subsidiary</small><b>Infrastructure &amp; Development Services</b><span>Engineering, project management and supervision</span></div>
+      <div class="node n-s2 glass tilt"><small>Subsidiary</small><b>Land &amp; Property</b><span>Residential, commercial, mixed-use and industrial development</span></div>
+      <div class="node n-s3 glass tilt"><small>Subsidiary</small><b>Strategic Infrastructure</b><span>Rail, energy, utilities and public-private partnerships</span></div>
+      <div class="node n-spv glass tilt"><small>One per major project</small><b>Project companies</b><span>Each project held separately, with its own investors, accounts and board</span></div>
+      <p class="coop-tag">Written cooperation agreement</p>
+    </div>
+    <p class="fine rv">Entities are established as each line of business and project requires.</p>
+  </div>
+</section>
+
+<!-- 6 CAPITAL -->
+<section class="funds" id="funds" data-shape="streams" data-view="0.85,0,0,.45" data-view-m="1,0,0,.3" aria-labelledby="h-funds">
+  <div class="container">
+    <header class="sec-head center">
+      <h2 id="h-funds" class="label">Capital channels</h2>
+      <p class="title split-lines">Three sources of capital. <em>Never combined.</em></p>
+      <p class="lead rv">Investment, philanthropy and public finance each follow their own channel into their own accounts, reported to the standards of those who provide them.</p>
+    </header>
+    <div class="streams">
+      <svg class="stream-svg" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="gs1" x1="0" x2="1"><stop offset="0" stop-color="#418FDE" stop-opacity=".1"/><stop offset=".5" stop-color="#418FDE"/><stop offset="1" stop-color="#418FDE" stop-opacity=".2"/></linearGradient>
+          <linearGradient id="gs2" x1="0" x2="1"><stop offset="0" stop-color="#9CCBF5" stop-opacity=".1"/><stop offset=".5" stop-color="#9CCBF5"/><stop offset="1" stop-color="#9CCBF5" stop-opacity=".2"/></linearGradient>
+          <linearGradient id="gs3" x1="0" x2="1"><stop offset="0" stop-color="#D4DAE2" stop-opacity=".1"/><stop offset=".5" stop-color="#D4DAE2"/><stop offset="1" stop-color="#D4DAE2" stop-opacity=".2"/></linearGradient>
+          <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+        </defs>
+        <g class="st st1"><path class="halo" d="M0 70 C 300 70, 400 40, 600 60 S 900 80, 1200 70" stroke="url(#gs1)" filter="url(#blur)"/><path class="core" d="M0 70 C 300 70, 400 40, 600 60 S 900 80, 1200 70" stroke="url(#gs1)"/><path class="dash" d="M0 70 C 300 70, 400 40, 600 60 S 900 80, 1200 70" stroke="#FFFFFF"/></g>
+        <g class="st st2"><path class="halo" d="M0 210 C 250 230, 450 180, 600 210 S 950 240, 1200 210" stroke="url(#gs2)" filter="url(#blur)"/><path class="core" d="M0 210 C 250 230, 450 180, 600 210 S 950 240, 1200 210" stroke="url(#gs2)"/><path class="dash" d="M0 210 C 250 230, 450 180, 600 210 S 950 240, 1200 210" stroke="#FFFFFF"/></g>
+        <g class="st st3"><path class="halo" d="M0 350 C 300 340, 420 380, 600 355 S 900 330, 1200 350" stroke="url(#gs3)" filter="url(#blur)"/><path class="core" d="M0 350 C 300 340, 420 380, 600 355 S 900 330, 1200 350" stroke="url(#gs3)"/><path class="dash" d="M0 350 C 300 340, 420 380, 600 355 S 900 330, 1200 350" stroke="#FFFFFF"/></g>
+      </svg>
+      <div class="lane l1 rv"><div class="from"><small>Investment</small><b>Shareholders, diaspora and strategic investors</b></div><div class="to"><small>Directed to</small><b>Group treasury and project accounts</b><span>Governed by each board and investment agreement</span></div></div>
+      <div class="lane l2 rv"><div class="from"><small>Philanthropy</small><b>Individuals, communities and charitable grants</b></div><div class="to"><small>Directed to</small><b>Foundation restricted funds</b><span>Applied only to the purpose given, never to commercial operations</span></div></div>
+      <div class="lane l3 rv"><div class="from"><small>Public and institutional</small><b>Government, development finance and multilateral programmes</b></div><div class="to"><small>Directed to</small><b>Contract and facility accounts</b><span>Released on the client's or lender's conditions</span></div></div>
+    </div>
+    <p class="fine center rv">Every channel is subject to identity and sanctions screening, dual authorisation of payments and independently audited accounts.</p>
+  </div>
+</section>
+
+<!-- 7 HORIZONS -->
+<section class="journey" id="journey" data-shape="horizon" data-view="1.05,0,-0.18,.7" data-view-m="1.25,0,-0.2,.5" aria-labelledby="h-journey">
+  <div class="j-pin">
+    <header class="j-head container">
+      <h2 id="h-journey" class="label">Strategic horizons</h2>
+      <p class="title">From first projects <em>to national scale.</em></p>
+    </header>
+    <div class="j-track">
+      <div class="j-rail" aria-hidden="true"><i class="j-line"></i><i class="j-train"></i></div>
+      <article class="phase"><p class="ph-n">Horizon I</p><p class="ph-when">Services · Water</p><h3>Delivery platform</h3><p>Professional services, partner-led contracts and community water programmes establish the group's delivery record across Somalia.</p><p class="ph-gate"><span>Milestone</span>Audited accounts and completed projects</p></article>
+      <article class="phase"><p class="ph-n">Horizon II</p><p class="ph-when">Real estate · Urban growth</p><h3>Urban and commercial growth</h3><p>Residential, commercial and mixed-use developments in dedicated project companies, alongside joint ventures for major tenders.</p><p class="ph-gate"><span>Milestone</span>A proven record of delivery and audited performance</p></article>
+      <article class="phase"><p class="ph-n">Horizon III</p><p class="ph-when">Industry · Energy · Utilities</p><h3>Industrial growth</h3><p>Industrial development, energy and utility platforms that create employment and serve Somalia's growing cities.</p><p class="ph-gate"><span>Milestone</span>Long-term finance and experienced operating partners</p></article>
+      <article class="phase"><p class="ph-n">Horizon IV</p><p class="ph-when">Rail · Ports · Energy</p><h3>National and regional connectivity</h3><p>Rail corridors, ports and energy developed with government and development finance institutions through public-private partnerships.</p><p class="ph-gate"><span>Precondition</span>A legal PPP framework and a government mandate</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 8 PIPELINE -->
+<section class="begin" id="begin" data-shape="pins" data-view="0.66,0.4,0,1" data-view-m="0.75,0,0.45,.8" aria-labelledby="h-begin">
+  <div class="container begin-in">
+    <header class="sec-head">
+      <h2 id="h-begin" class="label">Project pipeline</h2>
+      <p class="title split-lines">Three cities. <em>Three platforms.</em></p>
+      <p class="lead rv">Our priority pipeline spans Baidoa, Mogadishu and Garowe. Each opportunity is under assessment, and land, funding and approvals are confirmed before any commitment is made.</p>
+    </header>
+    <ol class="pilots">
+      <li class="pilot rv p-teal"><i></i><div><small>Baidoa · Community prosperity · Under assessment</small><h3>Community water</h3><p>A water supply for an underserved community, with storage, water-quality testing and funded long-term maintenance.</p></div></li>
+      <li class="pilot rv p-blue"><i></i><div><small>Mogadishu · Development and investment · Under assessment</small><h3>Commercial property</h3><p>A commercial or mixed-use development on independently verified land, backed by market demand and a clear leasing or sales strategy.</p></div></li>
+      <li class="pilot rv p-gold"><i></i><div><small>Garowe · Infrastructure services · Under assessment</small><h3>Municipal infrastructure services</h3><p>Engineering coordination, construction supervision and project management, delivered with an established partner through competitive procurement.</p></div></li>
+    </ol>
+    <p class="fine rv">SDG expands region by region, following a full legal and regulatory review of each jurisdiction.</p>
+  </div>
+</section>
+
+<!-- 9 GOVERNANCE -->
+<section class="principles" data-shape="stars" data-view="0.9,0,0,.45" data-view-m="1,0,0,.3" aria-labelledby="h-pr">
+  <div class="container">
+    <header class="sec-head">
+      <h2 id="h-pr" class="label">Governance</h2>
+      <p class="title split-lines">Trust is our <em>foundational asset.</em></p>
+    </header>
+    <ul class="pr-list">
+      <li class="rv"><span class="pr-n">1</span><b>Separation of capital</b><p>Investment, philanthropy and public finance never mix. Each has its own entity, accounts and reporting.</p></li>
+      <li class="rv"><span class="pr-n">2</span><b>Independence</b><p>No dependence on any individual, administration or political affiliation.</p></li>
+      <li class="rv"><span class="pr-n">3</span><b>Needs-based selection</b><p>Published selection criteria, applied consistently in every region.</p></li>
+      <li class="rv"><span class="pr-n">4</span><b>Secure land only</b><p>No project proceeds where ownership, community consent or legal authority is disputed.</p></li>
+      <li class="rv"><span class="pr-n">5</span><b>Transparency</b><p>Audited accounts and an annual report on financial and development outcomes.</p></li>
+      <li class="rv"><span class="pr-n">6</span><b>Disciplined growth</b><p>Scale follows proven delivery, and national infrastructure builds on an established record.</p></li>
+      <li class="rv"><span class="pr-n">7</span><b>Institutional permanence</b><p>Governance designed to endure beyond any individual, administration or political cycle.</p></li>
+    </ul>
+    <div class="gates rv">
+      <p class="gates-t">Six investment gates govern every project</p>
+      <ol><li>Identify</li><li>Screen</li><li>Feasibility</li><li>Structure</li><li>Deliver</li><li>Hand over</li></ol>
+    </div>
+  </div>
+</section>
+
+<!-- 10 ENGAGE -->
+<section class="join" id="join" data-shape="map" data-view="1.1,0,0,.22" data-view-m="1.2,0,0,.16" aria-labelledby="h-join">
+  <div class="container">
+    <header class="sec-head center">
+      <h2 id="h-join" class="label">Engage with SDG</h2>
+      <p class="title split-lines">Find <em>your place in the work.</em></p>
+      <p class="lead rv">Distinct channels for investors, donors and institutional partners.</p>
+    </header>
+    <div class="paths" role="tablist" aria-label="Choose how you want to engage">
+      <button class="path glass tilt c-blue" role="tab" id="t-invest" aria-controls="p-invest" aria-selected="true">
+        <span class="path-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 42h36M10 42V24l10-7 10 7v18M30 42V12h10v30"/></svg></span>
+        <small>Diaspora, private and strategic investors</small><b>Investors</b><span class="path-go">Register investment interest <i>→</i></span>
+      </button>
+      <button class="path glass tilt c-teal" role="tab" id="t-give" aria-controls="p-give" aria-selected="false" tabindex="-1">
+        <span class="path-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 6C16 16 12 22 12 28a12 12 0 0024 0c0-6-4-12-12-22z"/></svg></span>
+        <small>Individuals, communities and philanthropies</small><b>Donors</b><span class="path-go">Support the Foundation <i>→</i></span>
+      </button>
+      <button class="path glass tilt c-gold" role="tab" id="t-partner" aria-controls="p-partner" aria-selected="false" tabindex="-1">
+        <span class="path-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M16 44L22 4M32 44L26 4M18 34h12M19.5 24h9M21 14h6"/></svg></span>
+        <small>Government, institutions and firms</small><b>Partners</b><span class="path-go">Request a briefing <i>→</i></span>
+      </button>
+    </div>
+
+    <div class="panel glass c-blue" role="tabpanel" id="p-invest" aria-labelledby="t-invest">
+      <div class="panel-copy">
+        <h3>Investment opportunities</h3>
+        <p>SDG offers participation project by project, through dedicated project companies with full documentation, audited reporting and clear terms on the use of capital, returns and exit.</p>
+        <ul class="ticks"><li>Participation in a single, defined asset</li><li>Transparent terms on capital, distributions and exit</li><li>Independent audit and regular investor reporting</li></ul>
+        <p class="fine">There are no open offers at present. Offers are made only where legally permitted in your jurisdiction, and returns are never guaranteed.</p>
+      </div>
+      <form class="form" data-kind="investor" novalidate>
+        <div class="f2"><label class="fl"><input name="name" autocomplete="name" placeholder=" " required><span>Full name</span></label><label class="fl"><input name="email" type="email" autocomplete="email" placeholder=" " required><span>Email</span></label></div>
+        <label class="fl"><input name="country" autocomplete="country-name" placeholder=" " required><span>Country of residence</span></label>
+        <fieldset><legend>Areas of interest</legend><div class="chips">
+          <label><input type="checkbox" name="interest" value="property"><span>Real estate</span></label>
+          <label><input type="checkbox" name="interest" value="services"><span>Industry and services</span></label>
+          <label><input type="checkbox" name="interest" value="infrastructure"><span>Infrastructure (institutional)</span></label>
+        </div></fieldset>
+        <label class="ack"><input type="checkbox" name="ack" required><span>I understand that registering interest is not an offer of investment.</span></label>
+        <button class="btn btn-gold mag" type="submit"><span>Register interest</span></button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="panel glass c-teal" role="tabpanel" id="p-give" aria-labelledby="t-give" hidden>
+      <div class="panel-copy">
+        <h3>The Somali Development Foundation</h3>
+        <p>An independently governed sister institution dedicated to water, community facilities and livelihoods. Every contribution is held as a restricted fund for its stated purpose.</p>
+        <ul class="ticks"><li>Restricted funds, reported against their purpose</li><li>Every well and facility planned with funded maintenance</li><li>Public reporting on people served and assets in operation</li></ul>
+        <p class="fine">Contribution channels open once the Foundation's registration and banking are confirmed. Join the list to be notified.</p>
+      </div>
+      <form class="form" data-kind="donor" novalidate>
+        <div class="f2"><label class="fl"><input name="name" autocomplete="name" placeholder=" " required><span>Full name</span></label><label class="fl"><input name="email" type="email" autocomplete="email" placeholder=" " required><span>Email</span></label></div>
+        <label class="fl"><input name="country" autocomplete="country-name" placeholder=" "><span>Country of residence</span></label>
+        <fieldset><legend>Causes you care about</legend><div class="chips">
+          <label><input type="checkbox" name="cause" value="water"><span>Water access</span></label>
+          <label><input type="checkbox" name="cause" value="community"><span>Community facilities</span></label>
+          <label><input type="checkbox" name="cause" value="volunteer"><span>Professional skills</span></label>
+        </div></fieldset>
+        <label class="ack"><input type="checkbox" name="ack" required><span>Keep me informed about the Foundation. I can unsubscribe at any time.</span></label>
+        <button class="btn btn-gold mag" type="submit"><span>Join the Foundation list</span></button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="panel glass c-gold" role="tabpanel" id="p-partner" aria-labelledby="t-partner" hidden>
+      <div class="panel-copy">
+        <h3>Strategic partnerships</h3>
+        <p>We work with federal, state and municipal authorities, development finance institutions, multilateral and donor programmes, and leading engineering and construction firms.</p>
+        <ul class="ticks"><li>Formal, institution-to-institution agreements</li><li>Competitive procurement and independent supervision</li><li>Reporting to your institution's standards</li></ul>
+      </div>
+      <form class="form" data-kind="partner" novalidate>
+        <div class="f2"><label class="fl"><input name="name" autocomplete="name" placeholder=" " required><span>Full name</span></label><label class="fl"><input name="email" type="email" autocomplete="email" placeholder=" " required><span>Work email</span></label></div>
+        <div class="f2"><label class="fl"><input name="org" autocomplete="organization" placeholder=" " required><span>Organisation</span></label>
+          <label class="fl sel"><select name="type" required><option value=""></option><option>Government or public authority</option><option>Development finance institution</option><option>Multilateral or donor programme</option><option>Engineering or construction firm</option><option>Other</option></select><span>Organisation type</span></label></div>
+        <label class="fl"><textarea name="msg" rows="3" placeholder=" "></textarea><span>What would you like to discuss?</span></label>
+        <button class="btn btn-gold mag" type="submit"><span>Request a briefing</span></button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 11 FAQ -->
+<section class="faq" id="faq" data-shape="stars" data-view="0.9,0,0,.35" data-view-m="1,0,0,.25" aria-labelledby="h-faq">
+  <div class="container faq-in">
+    <header><h2 id="h-faq" class="label">Questions</h2><p class="title">Clear <em>answers.</em></p></header>
+    <div class="qa">
+      <details><summary>How can I invest with SDG?</summary><p>Investment is offered project by project through dedicated project companies, and only where an offer is legally permitted in your country. There are no open offers at present. Registered investors are contacted first, with full documentation and risk disclosure.</p></details>
+      <details><summary>Where do donations go?</summary><p>Only to the Somali Development Foundation, an independently governed sister institution. Donations are held as restricted funds for their stated purpose and never support the group's commercial operations.</p></details>
+      <details><summary>Is SDG a government body?</summary><p>No. SDG is an independent, private-sector institution. It works with federal, state and municipal authorities through formal, institution-to-institution agreements.</p></details>
+      <details><summary>Is SDG affiliated with the UN Sustainable Development Goals?</summary><p>No. SDG stands for Somali Development Group. It has no affiliation with the United Nations.</p></details>
+      <details><summary>What is the status of the Baidoa, Mogadishu and Garowe projects?</summary><p>They are opportunities under assessment. Land rights, funding, contracts and approvals are confirmed before any project proceeds, and status updates are published as each assessment concludes.</p></details>
+      <details><summary>How is national infrastructure financed?</summary><p>Rail, energy and port projects are structured as public-private partnerships in dedicated project companies, financed by development finance institutions and institutional investors rather than retail investors.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 12 CLOSING -->
+<section class="closing" data-shape="sun" data-view="0.9,0,-0.25,.75" data-view-m="1.1,0,-0.2,.6" aria-labelledby="h-close">
+  <div class="container">
+    <h2 id="h-close" class="closing-title split-lines">Building a Somalia that <em>prospers for generations.</em></h2>
+    <p class="lead rv">Independent of political cycles. Trusted by communities. Open to international capital. Committed to national prosperity.</p>
+    <a class="btn btn-gold btn-xl mag rv" href="#join"><span>Engage with SDG</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="container foot-in">
+    <a class="brand" href="#top"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><path d="M28 84h64M38 84V60h12v24M56 84V40h14v44M76 84V66h10v18"/></svg><span>Somali Development<br>Group</span></a>
+    <nav aria-label="Footer"><ul><li><a href="#vision">Vision</a></li><li><a href="#work">Platforms</a></li><li><a href="#structure">Structure</a></li><li><a href="#funds">Capital</a></li><li><a href="#journey">Horizons</a></li><li><a href="#begin">Pipeline</a></li><li><a href="#join">Engage</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+    <p class="legal">Important information: "Somali Development Group" and the entity names shown are working names, subject to legal registration. Nothing on this website is an offer of securities, a solicitation of investment or a request for donations. Projects shown are under assessment and are not secured projects. SDG is not a government body and is not affiliated with the United Nations.</p>
+    <p class="legal">© <span id="yr">2026</span> Somali Development Group</p>
+  </div>
+</footer>
+
+<a class="dock btn btn-gold" href="#join"><span>Engage with SDG</span></a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
+<script src="js/particles.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

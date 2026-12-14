@@ -8,8 +8,10 @@
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = matchMedia('(max-width: 760px)').matches;
-  const N = small ? 5200 : 9800;
-  const DPR = Math.min(devicePixelRatio || 1, 2);
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const N = small ? 4200 : 9800;
+  // phones have dense screens but weaker GPUs: 1.5x is visually identical for soft points and far cheaper
+  const DPR = Math.min(devicePixelRatio || 1, small || coarse ? 1.5 : 2);
 
   /* ---------- palette ---------- */
   const C = {
@@ -19,11 +21,6 @@
 
   /* ---------- Somalia outline (Natural Earth, public domain), projected to a 440x580 box ---------- */
   const SOMALIA = 'M15 383L30 368L53 335L57 330L65 328L88 324L92 322L97 313L101 310L119 302L136 298L174 300L233 236L295 177L255 176L137 137L121 123L115 121L108 112L103 101L99 99L90 88L82 72L106 36L114 42L121 55L130 65L147 77L152 79L174 79L190 70L209 63L234 67L239 66L255 59L265 52L272 49L285 52L297 50L319 43L323 43L332 46L338 45L352 42L362 38L380 35L395 27L401 18L408 17L426 23L425 30L419 43L422 70L420 76L418 78L423 77L424 74L431 77L431 81L424 79L413 83L409 108L409 119L403 126L402 132L393 142L387 156L380 168L370 178L363 197L345 225L340 240L338 249L322 276L305 298L295 316L251 365L218 397L209 404L173 424L149 440L115 471L55 535L45 553L37 564L37 559L15 531L15 383Z';
-  const CITIES = [
-    { x: 122, y: 371, c: '#9CCBF5' }, // Baidoa (water, foundation)
-    { x: 189, y: 414, c: '#418FDE' }, // Mogadishu (property)
-    { x: 315, y: 160, c: '#FFFFFF' }  // Garowe (services)
-  ];
 
   /* ---------- shape sampling from an offscreen canvas ---------- */
   const S = 512;
@@ -57,22 +54,27 @@
   };
   const setC = (col, i, c, j = 0) => { col[i * 3] = c[0] + rnd(-j, j); col[i * 3 + 1] = c[1] + rnd(-j, j); col[i * 3 + 2] = c[2] + rnd(-j, j); };
 
-  const mapDraw = pins => g => {
+  const mapDraw = nation => g => {
     const sc = 420 / 580; g.translate(S / 2 - 220 * sc, S / 2 - 290 * sc); g.scale(sc, sc);
     const p = new Path2D(SOMALIA);
     const grd = g.createLinearGradient(0, 0, 440, 580);
     grd.addColorStop(0, 'rgba(150,200,255,.34)'); grd.addColorStop(1, 'rgba(70,130,230,.30)');
     g.fillStyle = grd; g.fill(p);
     g.lineWidth = 7; g.strokeStyle = 'rgba(170,210,255,1)'; g.stroke(p);
-    if (pins) for (const c of CITIES) {
-      g.fillStyle = c.c; g.beginPath(); g.arc(c.x, c.y, 15, 0, 7); g.fill();
-      g.globalAlpha = .45; g.lineWidth = 4; g.strokeStyle = c.c; g.beginPath(); g.arc(c.x, c.y, 34, 0, 7); g.stroke(); g.globalAlpha = 1;
+    // nationwide: an even field of glowing nodes across the whole country, north to south
+    if (nation) for (let y = 30; y < 570; y += 38) for (let x = 20; x < 440; x += 38) {
+      const px = x + (y / 38 % 2) * 19;
+      const q = g.getTransform().transformPoint({ x: px, y }); // isPointInPath tests in canvas pixels
+      if (!g.isPointInPath(p, q.x, q.y)) continue;
+      const c = y < 220 ? '#FFFFFF' : y < 400 ? '#9CCBF5' : '#418FDE';
+      g.fillStyle = c; g.beginPath(); g.arc(px, y, 6, 0, 7); g.fill();
+      g.globalAlpha = .35; g.lineWidth = 2; g.strokeStyle = c; g.beginPath(); g.arc(px, y, 14, 0, 7); g.stroke(); g.globalAlpha = 1;
     }
   };
 
   const shapes = {
     map: () => sample(mapDraw(false)),
-    pins: () => sample(mapDraw(true)),
+    nation: () => sample(mapDraw(true)),
     sun: () => sample(g => {
       const cx = S / 2, cy = S * 0.58;
       const grd = g.createRadialGradient(cx, cy, 0, cx, cy, 150);
@@ -219,13 +221,20 @@
   let target = get('map'), shapeName = 'map', settled = false;
   const mouse = { x: 9, y: 9, tx: 9, ty: 9 }, rot = { x: 0, y: 0, tx: 0, ty: 0 };
   addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return; // touch scrolling should not drag the field around
     mouse.tx = e.clientX / innerWidth * 2 - 1; mouse.ty = -(e.clientY / innerHeight * 2 - 1);
     rot.ty = mouse.tx * .22; rot.tx = -mouse.ty * .14;
   }, { passive: true });
   document.addEventListener('pointerleave', () => { mouse.tx = mouse.ty = 9; rot.tx = rot.ty = 0; });
 
+  // Size from the canvas's CSS box (100lvh), so the mobile address bar showing or hiding
+  // does not reallocate the buffer or squash the shape mid-scroll.
+  let cw = 0, ch = 0, aspect = 1;
   function resize() {
-    canvas.width = innerWidth * DPR; canvas.height = innerHeight * DPR;
+    const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
+    if (w === cw && h === ch) return;
+    cw = w; ch = h; aspect = w / h;
+    canvas.width = Math.round(w * DPR); canvas.height = Math.round(h * DPR);
     gl.viewport(0, 0, canvas.width, canvas.height);
   }
   resize(); addEventListener('resize', resize);
@@ -251,8 +260,8 @@
     mouse.x += (mouse.tx - mouse.x) * .08; mouse.y += (mouse.ty - mouse.y) * .08;
     rot.x += (rot.tx - rot.x) * .04; rot.y += (rot.ty - rot.y) * .04;
     const time = reduce ? 0 : t / 1000;
-    const aspect = innerWidth / innerHeight;
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    if (view.alpha < .01) return;
     gl.uniform1f(u.time, time);
     gl.uniform1f(u.scale, view.scale * (aspect < 1 ? aspect * 1.15 : 1));
     gl.uniform1f(u.size, view.size * DPR);
@@ -273,7 +282,7 @@
   if (reduce) { cur.set(target.pos); curC.set(target.col); }
   requestAnimationFrame(frame);
   // warm the cache in idle time so the first morphs don't stutter
-  const warm = ['sun', 'city', 'drop', 'rail', 'network', 'streams', 'horizon', 'pins', 'stars'];
+  const warm = ['sun', 'city', 'drop', 'rail', 'network', 'streams', 'horizon', 'nation', 'stars'];
   const idle = window.requestIdleCallback || (f => setTimeout(f, 60));
   const next = () => { const n = warm.shift(); if (n) { get(n); idle(next); } };
   idle(next);

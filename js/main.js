@@ -90,9 +90,17 @@
   });
 
   /* ---------- mobile menu ---------- */
-  const burger = $('.burger'), menu = $('#menu');
-  const closeMenu = () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); };
-  burger.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+  const burger = $('.burger'), menu = $('#menu'), navEl = $('.nav');
+  let onMenu = () => {};
+  const setMenu = o => {
+    menu.classList.toggle('open', o); navEl.classList.toggle('menu-open', o);
+    burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = o ? 'hidden' : '';
+    onMenu(o);
+  };
+  const closeMenu = () => menu.classList.contains('open') && setMenu(false);
+  burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  addEventListener('resize', () => innerWidth > 980 && closeMenu());
   menu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
@@ -149,10 +157,12 @@
     applyView($('.hero'), true);
     $$('.rv,.reveal-up').forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
     const nav = $('.nav');
-    addEventListener('scroll', () => { nav.classList.toggle('solid', scrollY > 40); $('.dock').classList.toggle('show', scrollY > innerHeight * .8); }, { passive: true });
+    addEventListener('scroll', () => { nav.classList.toggle('solid', scrollY > 40); $('.dock').classList.toggle('show', scrollY > innerHeight * .8 && $('#join').getBoundingClientRect().top > innerHeight); }, { passive: true });
   } else {
   /* ================= full cinematic version ================= */
   gsap.registerPlugin(ScrollTrigger, ...(window.SplitText ? [SplitText] : []));
+  // mobile address bar show/hide must not re-measure every pin mid-scroll
+  ScrollTrigger.config({ ignoreMobileResize: true });
   root.classList.add('pin-ok');
 
   /* smooth scroll */
@@ -163,6 +173,7 @@
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
   }
+  onMenu = o => lenis && (o ? lenis.stop() : lenis.start());
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href'); if (id.length < 2) return;
     const t = $(id); if (!t) return;
@@ -192,7 +203,7 @@
   Promise.all([document.fonts.ready, new Promise(r => setTimeout(r, 1700))]).then(() => { ScrollTrigger.refresh(); intro.play(); });
 
   /* progress, nav, chapters, dock */
-  const nav = $('.nav'), dock = $('.dock');
+  const nav = $('.nav'), dock = $('.dock'), pins = $$('.vision,.work,.journey');
   let lastY = 0;
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => {
     root.style.setProperty('--sp', s.progress.toFixed(4));
@@ -200,8 +211,9 @@
     nav.classList.toggle('solid', y > 40);
     nav.classList.toggle('hide', y > innerHeight && y > lastY && !menu.classList.contains('open'));
     lastY = y;
-    const joinTop = $('#join').getBoundingClientRect().top;
-    dock.classList.toggle('show', y > innerHeight * .8 && (joinTop > innerHeight || joinTop < -$('#join').offsetHeight));
+    // hide while a pinned chapter fills the screen, so the button never sits on top of its text
+    const pinnedNow = pins.some(el => { const b = el.getBoundingClientRect(); return b.top <= 1 && b.bottom >= innerHeight - 1; });
+    dock.classList.toggle('show', y > innerHeight * .8 && !pinnedNow && $('#join').getBoundingClientRect().top > innerHeight);
   } });
   const navLinks = $$('#menu a');
   const rail = $$('.chapters li');
@@ -222,9 +234,9 @@
   mm.add('(min-width: 0px)', () => {
     gsap.set(manifesto.words, { opacity: .14 });
     gsap.set('.manifesto-foot', { opacity: 0, y: 20 });
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '.vision', start: 'top top', end: '+=140%', pin: true, scrub: .6 } });
-    tl.to(manifesto.words, { opacity: 1, stagger: .1, ease: 'none' })
-      .to('.manifesto-foot', { opacity: 1, y: 0, duration: .8 }, '-=.4');
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '.vision', start: 'top top', end: '+=140%', pin: true, scrub: 1, anticipatePin: 1 } });
+    tl.to(manifesto.words, { opacity: 1, duration: 1, stagger: .16, ease: 'sine.inOut' })
+      .to('.manifesto-foot', { opacity: 1, y: 0, duration: 1, ease: 'power2.out' }, '-=.6');
   });
 
   /* work: pinned stack of three panels, each with its own shape */
@@ -236,22 +248,22 @@
     const show = i => { if (i === idx) return; idx = i; applyView(panels[i]); };
     workSync = () => { idx = -1; show(Math.min(2, Math.floor((tl.scrollTrigger ? tl.scrollTrigger.progress : 0) * 2.999))); };
     const tl = gsap.timeline({ scrollTrigger: {
-      trigger: work, start: 'top top', end: '+=240%', pin: true, scrub: .8,
+      trigger: work, start: 'top top', end: '+=240%', pin: true, scrub: .8, anticipatePin: 1,
       onToggle: s => s.isActive && show(Math.min(2, Math.floor(s.progress * 3))),
       onUpdate: s => {
         if (s.isActive) show(Math.min(2, Math.floor(s.progress * 2.999)));
         dots.forEach((d, i) => d.style.setProperty('--f', Math.min(1, Math.max(0, s.progress * 3 - i))));
       } } });
-    tl.to(panels[0], { opacity: 0, y: -80, duration: 1 }, 1)
-      .to(panels[1], { opacity: 1, y: 0, duration: 1 }, 1.2)
-      .to(panels[1], { opacity: 0, y: -80, duration: 1 }, 2.8)
-      .to(panels[2], { opacity: 1, y: 0, duration: 1 }, 3)
+    tl.to(panels[0], { opacity: 0, y: -60, duration: .7, ease: 'power2.in' }, 1)
+      .to(panels[1], { opacity: 1, y: 0, duration: .8, ease: 'power2.out' }, 1.75)
+      .to(panels[1], { opacity: 0, y: -60, duration: .7, ease: 'power2.in' }, 2.8)
+      .to(panels[2], { opacity: 1, y: 0, duration: .8, ease: 'power2.out' }, 3.55)
       .to({}, { duration: .8 });
     return () => work.classList.remove('pinned');
   });
 
   /* role: statement + marquee */
-  gsap.from(statement.words, { opacity: .12, stagger: .05, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+  gsap.from(statement.words, { opacity: .12, duration: 1, stagger: .12, ease: 'sine.inOut', scrollTrigger: { trigger: '.statement', start: 'top 80%', end: 'bottom 45%', scrub: 1 } });
   gsap.fromTo('.mq-track', { xPercent: 0 }, { xPercent: -40, ease: 'none', scrollTrigger: { trigger: '.marquee', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   /* split-line titles reveal */
@@ -276,7 +288,7 @@
   mm.add('(min-width: 0px)', () => {
     const track = $('.j-track'), train = $('.j-train'), line = $('.j-line');
     const dist = () => Math.max(0, track.scrollWidth - innerWidth);
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '.journey', start: 'top top', end: () => '+=' + (dist() + innerHeight * .6), pin: true, scrub: .8, invalidateOnRefresh: true } });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '.journey', start: 'top top', end: () => '+=' + (dist() + innerHeight * .6), pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true } });
     tl.to(track, { x: () => -dist(), ease: 'none' }, 0)
       .to(train, { '--tx': () => line.offsetWidth - 14 + 'px', ease: 'none' }, 0);
     gsap.from('.phase', { opacity: 0, y: 60, stagger: .12, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.journey', start: 'top 70%' } });
